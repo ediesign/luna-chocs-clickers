@@ -1,0 +1,2186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>LUNA CHOCS! CLICKERS GAME — Handmade Paper Fidget & Mini-Games</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Default Theme: Original Craft */
+      --desk-bg: #1f2b24;
+      --desk-glow-1: rgba(235, 195, 110, 0.14);
+      --desk-glow-2: rgba(125, 175, 140, 0.12);
+      --grid-line: rgba(45, 35, 28, 0.16);
+      --ink: #272220;
+
+      --loop-top: #b88a68;
+      --loop-bot: #996d4d;
+
+      --board-bg: #c6b5d8;
+      --board-grad-1: #cbb9de;
+      --board-grad-2: #b7a3cc;
+      --board-shadow: #5b4b69;
+
+      --wood-bg: #a66238;
+      --wood-stripe-1: rgba(128, 69, 34, 0.45);
+      --wood-stripe-2: rgba(176, 111, 67, 0.45);
+      --wood-stripe-3: rgba(145, 82, 43, 0.45);
+      --wood-grad-1: #b57145;
+      --wood-grad-2: #8f4f28;
+      --board-label-color: #36251b;
+      --board-label-shadow: rgba(255, 220, 190, 0.35);
+    }
+
+    /* Theme 2: Strawberry Milk */
+    body[data-theme="strawberry"] {
+      --desk-bg: #3b222c;
+      --desk-glow-1: rgba(255, 165, 198, 0.2);
+      --desk-glow-2: rgba(255, 224, 235, 0.12);
+      --loop-top: #f7a8c4;
+      --loop-bot: #df7fa2;
+      --board-bg: #ffe5ee;
+      --board-grad-1: #fff0f5;
+      --board-grad-2: #ffd4e3;
+      --board-shadow: #b56584;
+      --wood-bg: #f29bb8;
+      --wood-stripe-1: rgba(232, 122, 160, 0.35);
+      --wood-stripe-2: rgba(255, 189, 211, 0.45);
+      --wood-stripe-3: rgba(240, 144, 178, 0.35);
+      --wood-grad-1: #f7acc5;
+      --wood-grad-2: #e37fa2;
+      --board-label-color: #4a1c2d;
+      --board-label-shadow: rgba(255, 255, 255, 0.55);
+    }
+
+    /* Theme 3: Matcha Latte */
+    body[data-theme="matcha"] {
+      --desk-bg: #233022;
+      --desk-glow-1: rgba(182, 219, 145, 0.18);
+      --desk-glow-2: rgba(242, 232, 207, 0.12);
+      --loop-top: #c7b28e;
+      --loop-bot: #a6906d;
+      --board-bg: #f3ebd7;
+      --board-grad-1: #f8f2e4;
+      --board-grad-2: #e5dac0;
+      --board-shadow: #7a8a62;
+      --wood-bg: #87a866;
+      --wood-stripe-1: rgba(112, 143, 81, 0.4);
+      --wood-stripe-2: rgba(164, 196, 130, 0.4);
+      --wood-stripe-3: rgba(128, 161, 95, 0.4);
+      --wood-grad-1: #96b874;
+      --wood-grad-2: #6f8f50;
+      --board-label-color: #26361b;
+      --board-label-shadow: rgba(245, 255, 224, 0.45);
+    }
+
+    /* Theme 4: Midnight Luna */
+    body[data-theme="luna"] {
+      --desk-bg: #141326;
+      --desk-glow-1: rgba(164, 132, 255, 0.22);
+      --desk-glow-2: rgba(255, 218, 117, 0.14);
+      --loop-top: #f2c96b;
+      --loop-bot: #c99b38;
+      --board-bg: #5d518a;
+      --board-grad-1: #6f62a1;
+      --board-grad-2: #4b4075;
+      --board-shadow: #292147;
+      --wood-bg: #2b274d;
+      --wood-stripe-1: rgba(31, 27, 61, 0.55);
+      --wood-stripe-2: rgba(65, 58, 112, 0.45);
+      --wood-stripe-3: rgba(45, 39, 82, 0.5);
+      --wood-grad-1: #373161;
+      --wood-grad-2: #201c3d;
+      --board-label-color: #ffe38f;
+      --board-label-shadow: rgba(145, 112, 255, 0.5);
+    }
+
+    /* Theme 5: Mint Choco Chip */
+    body[data-theme="mintchoco"] {
+      --desk-bg: #1c2e2b;
+      --desk-glow-1: rgba(132, 235, 212, 0.16);
+      --desk-glow-2: rgba(110, 72, 52, 0.18);
+      --loop-top: #7d533c;
+      --loop-bot: #5c3a28;
+      --board-bg: #9fe3d2;
+      --board-grad-1: #b4ede0;
+      --board-grad-2: #86d4c1;
+      --board-shadow: #3d7568;
+      --wood-bg: #5c3a28;
+      --wood-stripe-1: rgba(71, 42, 27, 0.5);
+      --wood-stripe-2: rgba(115, 76, 55, 0.45);
+      --wood-stripe-3: rgba(89, 55, 37, 0.5);
+      --wood-grad-1: #6e4631;
+      --wood-grad-2: #472b1c;
+      --board-label-color: #a8f5e2;
+      --board-label-shadow: rgba(25, 14, 8, 0.6);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Patrick Hand', cursive, sans-serif;
+      background-color: var(--desk-bg);
+      background-image:
+        radial-gradient(circle at 20% 18%, var(--desk-glow-1) 0%, transparent 45%),
+        radial-gradient(circle at 80% 82%, var(--desk-glow-2) 0%, transparent 50%),
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 36px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 36px);
+      color: #fdf8ef;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: background-color 0.35s ease;
+    }
+
+    .desk-vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      box-shadow: inset 0 0 95px rgba(8, 14, 10, 0.72);
+      z-index: 1;
+    }
+
+    /* Handmade Paper Logo Sticker */
+    .luna-logo-badge {
+      position: relative;
+      background: linear-gradient(135deg, #fff9eb 0%, #f9ebd0 100%);
+      color: #2b211b;
+      border: 3px solid #2b211b;
+      border-radius: 18px;
+      box-shadow: 0 5px 0 #2b211b, 0 10px 22px rgba(0, 0, 0, 0.42);
+      background-image:
+        linear-gradient(rgba(45, 35, 28, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(45, 35, 28, 0.08) 1px, transparent 1px),
+        linear-gradient(135deg, #fff9eb 0%, #f7e6c4 100%);
+      background-size: 14px 14px, 14px 14px, 100% 100%;
+    }
+
+    .washi-tape {
+      position: absolute;
+      width: 44px;
+      height: 14px;
+      background: rgba(246, 159, 208, 0.78);
+      border-left: 1.5px dashed rgba(43, 33, 27, 0.35);
+      border-right: 1.5px dashed rgba(43, 33, 27, 0.35);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+      pointer-events: none;
+    }
+
+    /* Craft Tab Styling */
+    .craft-tab {
+      font-family: 'Fredoka', sans-serif;
+      background: #f5ebd6;
+      color: #3a2d24;
+      border: 2.5px solid #2b221c;
+      box-shadow: 0 3.5px 0 #2b221c;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+    }
+    .craft-tab:hover {
+      transform: translateY(-1px);
+    }
+    .craft-tab.active {
+      background: #ffd966;
+      transform: translateY(2px);
+      box-shadow: 0 1.5px 0 #2b221c;
+    }
+
+    /* Small utility pill buttons */
+    .craft-pill {
+      background: rgba(250, 241, 224, 0.95);
+      color: #2c221b;
+      border: 2px solid #2b221c;
+      box-shadow: 0 3px 0 #2b221c;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    .craft-pill:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #2b221c;
+    }
+
+    /* =========================================================
+       THE HANDMADE PAPER-CRAFT CLICKER TOY
+       ========================================================= */
+    .toy-wrapper {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .toy-wrapper.shake {
+      animation: toyShake 0.22s ease-in-out;
+    }
+
+    @keyframes toyShake {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-1.6deg) scale(1.015); }
+      75% { transform: rotate(1.6deg) scale(1.015); }
+    }
+
+    /* Top Cardboard Keychain Loop */
+    .keychain-loop {
+      width: 92px;
+      height: 40px;
+      margin-bottom: -13px;
+      background: linear-gradient(180deg, var(--loop-top) 0%, var(--loop-bot) 100%);
+      border: 3px solid #2c211b;
+      border-bottom: none;
+      border-radius: 48px 48px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 4px 6px rgba(255,255,255,0.28), 0 6px 14px rgba(0,0,0,0.45);
+      position: relative;
+      z-index: 2;
+      transition: background 0.35s ease;
+    }
+
+    .keychain-hole {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--desk-bg);
+      border: 2.5px solid #2c211b;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.65);
+      margin-top: -2px;
+      transition: background-color 0.35s ease;
+    }
+
+    /* Main Rectangular Paper-Craft Base */
+    .clicker-board {
+      position: relative;
+      width: min(88vw, 314px);
+      padding: 13px;
+      border-radius: 14px;
+      background-color: var(--board-bg);
+      background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(135deg, var(--board-grad-1) 0%, var(--board-grad-2) 50%, var(--board-grad-1) 100%);
+      background-size: 18px 18px, 18px 18px, 100% 100%;
+      border: 3.5px solid #2b211b;
+      box-shadow:
+        0 13px 0 var(--board-shadow),
+        0 17px 0 #2b211b,
+        0 26px 42px rgba(0, 0, 0, 0.58),
+        inset 0 2px 4px rgba(255,255,255,0.45);
+      z-index: 3;
+      transition: background-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    /* Inner Colored Paper Face */
+    .clicker-inner-wood {
+      position: relative;
+      border-radius: 8px;
+      padding: 15px 14px 16px;
+      border: 2.5px solid #3d291d;
+      background-color: var(--wood-bg);
+      background-image:
+        linear-gradient(rgba(40, 22, 12, 0.18) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(40, 22, 12, 0.18) 1px, transparent 1px),
+        repeating-linear-gradient(
+          92deg,
+          var(--wood-stripe-1) 0px,
+          var(--wood-stripe-1) 8px,
+          var(--wood-stripe-2) 8px,
+          var(--wood-stripe-2) 17px,
+          var(--wood-stripe-3) 17px,
+          var(--wood-stripe-3) 26px
+        ),
+        linear-gradient(160deg, var(--wood-grad-1) 0%, var(--wood-grad-2) 100%);
+      background-size: 18px 18px, 18px 18px, 100% 100%, 100% 100%;
+      box-shadow: inset 0 2px 8px rgba(45, 20, 8, 0.35);
+      transition: background-color 0.35s ease;
+    }
+
+    /* Subtle gloss reflection matching laminated tape */
+    .clicker-inner-wood::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 6px;
+      background: linear-gradient(118deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.03) 38%, transparent 42%, rgba(255,255,255,0.08) 78%, transparent 85%);
+      pointer-events: none;
+    }
+
+    /* Hand-drawn lettering on board */
+    .board-text-chocs {
+      font-family: 'Patrick Hand', cursive;
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: 0.12em;
+      color: var(--board-label-color);
+      text-shadow: 0 1px 0 var(--board-label-shadow);
+      line-height: 1;
+      transition: color 0.35s ease;
+    }
+
+    .board-doodle-ink {
+      fill: var(--board-label-color);
+      stroke: var(--board-label-color);
+      color: var(--board-label-color);
+      transition: fill 0.35s ease, stroke 0.35s ease, color 0.35s ease;
+    }
+
+    /* =========================================================
+       3D PAPER CUBE KEYCAPS
+       ========================================================= */
+    .key-socket {
+      position: relative;
+      background: rgba(34, 18, 10, 0.58);
+      border-radius: 10px;
+      padding: 3px;
+      box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.65);
+    }
+
+    .paper-key {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border: 2.8px solid #261e1b;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #211b18;
+      background-image:
+        linear-gradient(rgba(35, 28, 25, 0.16) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(35, 28, 25, 0.16) 1px, transparent 1px);
+      background-size: 16px 16px;
+      transform: translateY(-9px);
+      transition: transform 0.06s cubic-bezier(0.2, 0.9, 0.3, 1.3), box-shadow 0.06s ease, filter 0.12s ease;
+      outline: none;
+      touch-action: manipulation;
+    }
+
+    .key-pink {
+      background-color: #f69fd0;
+      box-shadow:
+        0 9px 0 #c96ba1,
+        0 11.5px 0 #261e1b,
+        0 15px 14px rgba(0,0,0,0.42),
+        inset 0 2px 3px rgba(255,255,255,0.55);
+    }
+
+    .key-yellow {
+      background-color: #f3e48c;
+      box-shadow:
+        0 9px 0 #c4b358,
+        0 11.5px 0 #261e1b,
+        0 15px 14px rgba(0,0,0,0.42),
+        inset 0 2px 3px rgba(255,255,255,0.6);
+    }
+
+    .key-green {
+      background-color: #9ed98c;
+      box-shadow:
+        0 9px 0 #6ca85b,
+        0 11.5px 0 #261e1b,
+        0 15px 14px rgba(0,0,0,0.42),
+        inset 0 2px 3px rgba(255,255,255,0.55);
+    }
+
+    .key-blue {
+      background-color: #a6d5eb;
+      box-shadow:
+        0 9px 0 #70a3bd,
+        0 11.5px 0 #261e1b,
+        0 15px 14px rgba(0,0,0,0.42),
+        inset 0 2px 3px rgba(255,255,255,0.6);
+    }
+
+    .key-space {
+      background-color: #f4ecd8;
+      box-shadow:
+        0 9px 0 #c2b79d,
+        0 11.5px 0 #261e1b,
+        0 15px 14px rgba(0,0,0,0.45),
+        inset 0 2px 4px rgba(255,255,255,0.75);
+    }
+
+    .paper-key.pressed,
+    .paper-key:active {
+      transform: translateY(-2px) scale(0.985);
+    }
+
+    .key-pink.pressed, .key-pink:active {
+      box-shadow: 0 2px 0 #c96ba1, 0 4.5px 0 #261e1b, 0 5px 6px rgba(0,0,0,0.35), inset 0 2px 5px rgba(0,0,0,0.18);
+    }
+    .key-yellow.pressed, .key-yellow:active {
+      box-shadow: 0 2px 0 #c4b358, 0 4.5px 0 #261e1b, 0 5px 6px rgba(0,0,0,0.35), inset 0 2px 5px rgba(0,0,0,0.18);
+    }
+    .key-green.pressed, .key-green:active {
+      box-shadow: 0 2px 0 #6ca85b, 0 4.5px 0 #261e1b, 0 5px 6px rgba(0,0,0,0.35), inset 0 2px 5px rgba(0,0,0,0.18);
+    }
+    .key-blue.pressed, .key-blue:active {
+      box-shadow: 0 2px 0 #70a3bd, 0 4.5px 0 #261e1b, 0 5px 6px rgba(0,0,0,0.35), inset 0 2px 5px rgba(0,0,0,0.18);
+    }
+    .key-space.pressed, .key-space:active {
+      box-shadow: 0 2px 0 #c2b79d, 0 4.5px 0 #261e1b, 0 5px 6px rgba(0,0,0,0.35), inset 0 2px 5px rgba(0,0,0,0.18);
+    }
+
+    /* Game Prompt Highlight Glow */
+    .paper-key.target-glow {
+      filter: brightness(1.13);
+      outline: 4px solid #fff380;
+      outline-offset: 2px;
+      animation: targetPulse 0.55s infinite alternate;
+    }
+
+    @keyframes targetPulse {
+      from { outline-color: #fff380; transform: translateY(-10px) scale(1.02); }
+      to { outline-color: #ff6b6b; transform: translateY(-12px) scale(1.05); }
+    }
+
+    /* Whack-a-Choc Pop-up Critter Badge on Keycap */
+    .whack-badge {
+      position: absolute;
+      inset: 4px;
+      border-radius: 6px;
+      background: rgba(255, 250, 238, 0.95);
+      border: 2.5px solid #261e1b;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 6;
+      animation: popCritter 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+    }
+    .whack-badge.bomb {
+      background: #2b211b;
+      color: #ff6b6b;
+      border-color: #ff6b6b;
+    }
+
+    @keyframes popCritter {
+      0% { transform: scale(0.3) translateY(10px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    /* Keyboard shortcut badge */
+    .kbd-hint {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: #2b211b;
+      color: #fff7e6;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 6px;
+      border: 1.5px solid #fdf3dc;
+      box-shadow: 0 2px 0 rgba(0,0,0,0.4);
+      pointer-events: none;
+      z-index: 7;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .hide-hints .kbd-hint {
+      opacity: 0;
+      transform: scale(0.7);
+    }
+
+    /* Floating Doodle Particles */
+    .doodle-particle {
+      position: fixed;
+      pointer-events: none;
+      font-family: 'Fredoka', cursive, sans-serif;
+      font-weight: 700;
+      z-index: 60;
+      animation: floatDoodle 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      text-shadow: 0 2px 0 #261e1b, -1px -1px 0 #261e1b, 1px -1px 0 #261e1b, -1px 1px 0 #261e1b, 1px 1px 0 #261e1b;
+    }
+
+    @keyframes floatDoodle {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.5) rotate(var(--rot-start));
+      }
+      45% {
+        opacity: 1;
+        transform: translate(calc(-50% + var(--dx) * 0.6), calc(-50% + var(--dy) * 0.6)) scale(1.15) rotate(var(--rot-end));
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.85) rotate(var(--rot-end));
+      }
+    }
+
+    /* Paper Stickers on Desk */
+    .desk-sticker {
+      background: #fff9eb;
+      color: #2b211b;
+      border: 2px solid #2b211b;
+      box-shadow: 0 3px 0 rgba(0,0,0,0.35);
+      border-radius: 12px;
+      padding: 3px 9px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.74rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      animation: stickerPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes stickerPop {
+      0% { transform: scale(0) rotate(-15deg); }
+      100% { transform: scale(1) rotate(var(--tilt, 0deg)); }
+    }
+
+    /* Rhythm Beat Falling Track */
+    .rhythm-track {
+      position: relative;
+      height: 112px;
+      background: #2b211b;
+      border-radius: 10px;
+      border: 2px solid #2b211b;
+      overflow: hidden;
+    }
+    .rhythm-hit-zone {
+      position: absolute;
+      bottom: 8px;
+      left: 0;
+      right: 0;
+      height: 22px;
+      border-top: 2px dashed rgba(255, 243, 128, 0.75);
+      border-bottom: 2px dashed rgba(255, 243, 128, 0.75);
+      background: rgba(255, 243, 128, 0.14);
+      pointer-events: none;
+    }
+    .rhythm-note {
+      position: absolute;
+      width: 17%;
+      height: 18px;
+      border-radius: 6px;
+      border: 2px solid #fff9eb;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #211b18;
+    }
+  </style>
+</head>
+<body data-theme="original" class="px-3 py-2.5 sm:py-4 justify-between">
+  <div class="desk-vignette"></div>
+
+  <!-- =========================================================
+       TOP HEADER: LOGO, CREDIT, UTILITY BAR & 6 MODE TABS
+       ========================================================= -->
+  <header class="relative z-20 w-full max-w-xl flex flex-col items-center gap-2">
+    <!-- Custom Logo Badge + Credit -->
+    <div class="flex flex-col items-center mt-0.5">
+      <div class="luna-logo-badge px-4 py-1.5 sm:px-5 sm:py-2 flex items-center gap-2.5">
+        <!-- Washi Tape Decorative Strips -->
+        <span class="washi-tape -top-2 left-3 -rotate-6"></span>
+        <span class="washi-tape -top-2 right-3 rotate-6" style="background: rgba(166, 213, 235, 0.82);"></span>
+
+        <!-- Cute Crescent Moon + Chocolate Square Icon -->
+        <svg viewBox="0 0 48 48" class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 overflow-visible">
+          <!-- Crescent Moon -->
+          <path d="M26 5 C14 6, 6 16, 8 28 C10 39, 21 45, 32 42 C23 40, 17 32, 18 22 C19 13, 23 8, 26 5 Z"
+                fill="#ffd966" stroke="#2b211b" stroke-width="2.8" stroke-linejoin="round"/>
+          <!-- Mini Chocolate Bar Square -->
+          <rect x="24" y="17" width="17" height="17" rx="4" fill="#8f4f28" stroke="#2b211b" stroke-width="2.6"/>
+          <line x1="32.5" y1="17" x2="32.5" y2="34" stroke="#2b211b" stroke-width="2"/>
+          <line x1="24" y1="25.5" x2="41" y2="25.5" stroke="#2b211b" stroke-width="2"/>
+          <!-- Tiny Sparkle Star -->
+          <path d="M38 6 L39.5 10 L43.5 11.5 L39.5 13 L38 17 L36.5 13 L32.5 11.5 L36.5 10 Z"
+                fill="#f69fd0" stroke="#2b211b" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+
+        <div class="text-center leading-none">
+          <div class="text-base sm:text-xl font-bold tracking-wide text-[#2b211b]" style="font-family: 'Fredoka', sans-serif;">
+            LUNA CHOCS! <span class="text-[#b84a88]">CLICKERS</span> GAME
+          </div>
+        </div>
+      </div>
+
+      <!-- Credit Line directly below logo -->
+      <p class="text-xs sm:text-[13px] tracking-wide text-[#fdf6e7]/90 mt-1 font-semibold">
+        Created by <span class="text-[#ffd966] underline decoration-dotted underline-offset-2">Adza Luna</span>
+      </p>
+    </div>
+
+    <!-- Utility Controls Bar: Theme Switcher, Rankings, Keys, Sound -->
+    <div class="w-full flex flex-wrap items-center justify-center gap-1.5">
+      <!-- Theme Selector -->
+      <label class="craft-pill px-2 py-1 rounded-lg text-xs font-bold flex items-center gap-1 cursor-pointer">
+        <span>🎨</span>
+        <select id="themeSelect" aria-label="Select Theme" class="bg-transparent font-bold text-[#2c221b] outline-none cursor-pointer">
+          <option value="original">Original Craft</option>
+          <option value="strawberry">Strawberry Milk</option>
+          <option value="matcha">Matcha Latte</option>
+          <option value="luna">Midnight Luna</option>
+          <option value="mintchoco">Mint Choco Chip</option>
+        </select>
+      </label>
+
+      <!-- Online Rankings Button -->
+      <button id="openRankingsBtn" class="craft-pill bg-[#ffd966] px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer flex items-center gap-1">
+        🏆 Rankings
+      </button>
+
+      <!-- Keyboard Hints Toggle -->
+      <button id="toggleHintsBtn" class="craft-pill px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer" title="Toggle Keyboard Key Hints">
+        ⌨️ Keys: ON
+      </button>
+
+      <!-- Sound Mute Toggle -->
+      <button id="muteBtn" class="craft-pill px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer" title="Mute / Unmute Sound">
+        🔊 Sound
+      </button>
+    </div>
+
+    <!-- 6 Game Mode Tabs (3x2 grid on mobile, 6 cols on wider screens) -->
+    <nav class="w-full grid grid-cols-3 sm:grid-cols-6 gap-1.5" aria-label="Game Modes">
+      <button data-mode="fidget" class="craft-tab active py-1.5 px-1.5 rounded-xl text-xs font-bold cursor-pointer truncate">
+        ✨ Fidget
+      </button>
+      <button data-mode="copycat" class="craft-tab py-1.5 px-1.5 rounded-xl text-xs font-bold cursor-pointer truncate">
+        🧠 Copy Cat
+      </button>
+      <button data-mode="rush" class="craft-tab py-1.5 px-1.5 rounded-xl text-xs font-bold cursor-pointer truncate">
+        ⚡ Choc Rush
+      </button>
+      <button data-mode="rhythm" class="craft-tab py-1.5 px-1.5 rounded-xl text-xs font-bold cursor-pointer truncate">
+        🎵 Rhythm
+      </button>
+      <button data-mode="whack" class="craft-tab py-1.5 px-1.5 rounded-xl text-xs font-bold cursor-pointer truncate">
+        🐹 Whack!
+      </button>
+      <button data-mode="code" class="craft-tab py-1.5 px-1.5 rounded-xl text-xs font-bold cursor-pointer truncate">
+        ⌨️ Choc Code
+      </button>
+    </nav>
+
+    <!-- DYNAMIC MODE HUD BAR -->
+    <div id="hudPanel" class="w-full bg-[#fdf6e7]/95 text-[#2b211b] border-[2.5px] border-[#2b211b] rounded-2xl px-3 py-2 shadow-[0_4px_0_#2b211b] transition-all">
+      <!-- Populated dynamically by JS based on active mode -->
+    </div>
+  </header>
+
+  <!-- =========================================================
+       CENTER: HANDMADE PAPER-CRAFT CLICKER TOY
+       ========================================================= -->
+  <main class="relative z-10 my-auto py-2.5 flex flex-col items-center justify-center w-full">
+    <div id="toyWrapper" class="toy-wrapper">
+      <!-- Top Cardboard Keychain Loop -->
+      <div class="keychain-loop" aria-hidden="true">
+        <div class="keychain-hole"></div>
+      </div>
+
+      <!-- Main Graph Paper Base -->
+      <div class="clicker-board">
+        <div class="clicker-inner-wood">
+          <!-- TOP ROW: Pink Face Key + Yellow 'A a' Key -->
+          <div class="grid grid-cols-2 gap-3.5 px-1">
+            <!-- 1. Top-Left: Pink Silly Face Key (Q / 1) -->
+            <div class="key-socket aspect-square">
+              <button id="key-0" data-key-index="0" class="paper-key key-pink" aria-label="Pink Silly Face Button (Key Q or 1)">
+                <span class="kbd-hint">Q / 1</span>
+                <svg viewBox="0 0 100 100" class="w-3/4 h-3/4 overflow-visible">
+                  <circle cx="50" cy="50" r="35" fill="none" stroke="#221b18" stroke-width="4.5" stroke-linecap="round"/>
+                  <path d="M 31 40 L 42 46 L 31 52" fill="none" stroke="#221b18" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M 69 40 L 58 46 L 69 52" fill="none" stroke="#221b18" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M 34 61 Q 50 66 66 61" fill="none" stroke="#221b18" stroke-width="4.2" stroke-linecap="round"/>
+                  <path d="M 52 63 C 53 75, 64 75, 63 62" fill="#f69fd0" stroke="#221b18" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+              </button>
+            </div>
+
+            <!-- 2. Top-Right: Yellow 'A a' Key (W / 2) -->
+            <div class="key-socket aspect-square">
+              <button id="key-1" data-key-index="1" class="paper-key key-yellow" aria-label="Yellow A Button (Key W or 2)">
+                <span class="kbd-hint">W / 2</span>
+                <div class="relative w-full h-full">
+                  <span class="absolute top-2.5 left-3.5 text-4xl sm:text-[2.5rem] font-bold leading-none text-[#221b18]">A</span>
+                  <span class="absolute bottom-2 right-3 text-xl sm:text-2xl font-bold leading-none text-[#221b18]">a</span>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- MIDDLE LABEL: "CHOCS! ♥" -->
+          <div class="my-2 flex items-center justify-center gap-1.5 select-none">
+            <span class="board-text-chocs">CHOCS!</span>
+            <svg viewBox="0 0 32 30" class="w-5 h-5 board-doodle-ink" style="stroke:none;">
+              <path d="M16 27.5C16 27.5 3 19.2 3 10.2C3 5.8 6.5 2.5 10.6 2.5C13.1 2.5 15.1 3.8 16 5.6C16.9 3.8 18.9 2.5 21.4 2.5C25.5 2.5 29 5.8 29 10.2C29 19.2 16 27.5 16 27.5Z"/>
+            </svg>
+          </div>
+
+          <!-- MIDDLE ROW: Green '1 1' Key + Light Blue Heart Key -->
+          <div class="grid grid-cols-2 gap-3.5 px-1">
+            <!-- 3. Middle-Left: Green '1 1' Key (A / 3) -->
+            <div class="key-socket aspect-square">
+              <button id="key-2" data-key-index="2" class="paper-key key-green" aria-label="Green 1 Button (Key A or 3)">
+                <span class="kbd-hint">A / 3</span>
+                <div class="relative w-full h-full">
+                  <span class="absolute top-2.5 left-4 text-4xl sm:text-[2.5rem] font-bold leading-none text-[#221b18]">1</span>
+                  <span class="absolute bottom-2 right-3.5 text-xl sm:text-2xl font-bold leading-none text-[#221b18]">1</span>
+                </div>
+              </button>
+            </div>
+
+            <!-- 4. Middle-Right: Light Blue Heart Key (S / 4) -->
+            <div class="key-socket aspect-square">
+              <button id="key-3" data-key-index="3" class="paper-key key-blue" aria-label="Blue Heart Button (Key S or 4)">
+                <span class="kbd-hint">S / 4</span>
+                <svg viewBox="0 0 100 100" class="w-3/4 h-3/4 overflow-visible">
+                  <path
+                    d="M 50 80 C 50 80, 16 58, 16 34 C 16 21, 26 13, 37 13 C 44 13, 48 17, 50 22 C 52 17, 56 13, 63 13 C 74 13, 84 21, 84 34 C 84 58, 50 80, 50 80 Z"
+                    fill="none"
+                    stroke="#221b18"
+                    stroke-width="5.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- SMALL DOODLE SMILEY FACE + '!' ABOVE SPACEBAR -->
+          <div class="mt-2 mb-1.5 flex items-center justify-center gap-1 opacity-85 select-none">
+            <svg viewBox="0 0 40 40" class="w-6 h-6">
+              <circle cx="20" cy="20" r="15" fill="none" class="board-doodle-ink" stroke-width="2.6" style="fill:none;"/>
+              <circle cx="15" cy="16" r="1.8" class="board-doodle-ink" style="stroke:none;"/>
+              <circle cx="25" cy="16" r="1.8" class="board-doodle-ink" style="stroke:none;"/>
+              <path d="M 13 23 Q 20 29 27 23" fill="none" class="board-doodle-ink" stroke-width="2.5" stroke-linecap="round" style="fill:none;"/>
+            </svg>
+            <span class="text-xl font-bold leading-none board-doodle-ink" style="fill:none; stroke:none;">!</span>
+          </div>
+
+          <!-- BOTTOM ROW: Wide Cream 'CLICKERS' Spacebar (Space) -->
+          <div class="px-0.5">
+            <div class="key-socket h-[70px] sm:h-[76px] w-full">
+              <button id="key-4" data-key-index="4" class="paper-key key-space" aria-label="CLICKERS Spacebar (Key Space)">
+                <span class="kbd-hint">SPACE</span>
+                <div class="relative w-full h-full flex items-center justify-center">
+                  <svg viewBox="0 0 32 30" class="w-4 h-4 absolute top-2 right-3">
+                    <path d="M16 27C16 27 3 19 3 10C3 6 6.5 3 10.5 3C13 3 15 4.3 16 6C17 4.3 19 3 21.5 3C25.5 3 29 6 29 10C29 19 16 27 16 27Z" fill="none" stroke="#221b18" stroke-width="2.8" stroke-linejoin="round"/>
+                  </svg>
+
+                  <span class="text-2xl sm:text-[1.7rem] font-bold tracking-[0.18em] text-[#221b18] pl-1">
+                    CLICKERS
+                  </span>
+
+                  <svg viewBox="0 0 32 30" class="w-4 h-4 absolute bottom-2 left-3">
+                    <path d="M16 27C16 27 3 19 3 10C3 6 6.5 3 10.5 3C13 3 15 4.3 16 6C17 4.3 19 3 21.5 3C25.5 3 29 6 29 10C29 19 16 27 16 27Z" fill="none" stroke="#221b18" stroke-width="2.8" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       FOOTER: UNLOCKED DESK STICKERS & KEYBOARD GUIDE
+       ========================================================= -->
+  <footer class="relative z-20 w-full max-w-xl flex flex-col items-center gap-1 pb-1">
+    <div id="stickerTray" class="flex flex-wrap items-center justify-center gap-1.5 min-h-[26px]"></div>
+    <p class="text-[11px] sm:text-xs text-[#d6e2d9]/85 text-center">
+      Tap keys or press:
+      <span class="font-bold text-[#ffd966]">Q/1</span>,
+      <span class="font-bold text-[#ffd966]">W/2</span>,
+      <span class="font-bold text-[#ffd966]">A/3</span>,
+      <span class="font-bold text-[#ffd966]">S/4</span>,
+      <span class="font-bold text-[#ffd966]">Space</span>
+    </p>
+  </footer>
+
+  <!-- =========================================================
+       ONLINE RANKINGS MODAL (FIREBASE + GRACEFUL FALLBACK)
+       ========================================================= -->
+  <div id="rankingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-xs p-3">
+    <div class="w-full max-w-md bg-[#fdf6e7] text-[#2b211b] border-[3px] border-[#2b211b] rounded-2xl p-4 shadow-[0_8px_0_#2b211b] flex flex-col gap-3 max-h-[88vh]">
+      <div class="flex items-center justify-between border-b-2 border-[#2b211b]/15 pb-2">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">🏆</span>
+          <h2 class="text-lg sm:text-xl font-bold" style="font-family: 'Fredoka', sans-serif;">
+            Online Ranking Record
+          </h2>
+        </div>
+        <button id="closeRankingsBtn" class="craft-pill px-2.5 py-0.5 rounded-lg text-sm font-bold cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <!-- Player Name Input -->
+      <div class="bg-[#f3e7cf] border-2 border-[#2b211b] rounded-xl p-2.5 flex flex-col gap-1.5">
+        <label for="playerNameInput" class="text-xs font-bold uppercase tracking-wider opacity-75">
+          Your Player Name (Auto-saves your high scores!)
+        </label>
+        <div class="flex gap-2">
+          <input
+            id="playerNameInput"
+            type="text"
+            maxlength="18"
+            placeholder="Enter your name..."
+            class="flex-1 bg-white border-2 border-[#2b211b] rounded-lg px-2.5 py-1 text-sm font-bold text-[#2b211b] outline-none focus:ring-2 focus:ring-[#f69fd0]"
+          />
+          <button id="saveNameBtn" class="craft-pill bg-[#9ed98c] px-3 py-1 rounded-lg text-xs sm:text-sm font-bold cursor-pointer">
+            Save
+          </button>
+        </div>
+        <div id="rankStatusMsg" class="text-[11px] font-semibold text-[#539641] min-h-[16px]"></div>
+      </div>
+
+      <!-- Game Category Filter Tabs -->
+      <div class="grid grid-cols-5 gap-1">
+        <button data-rank-game="copycat" class="rank-filter-btn craft-tab active py-1 px-1 rounded-lg text-[11px] font-bold cursor-pointer truncate">
+          🧠 CopyCat
+        </button>
+        <button data-rank-game="rush" class="rank-filter-btn craft-tab py-1 px-1 rounded-lg text-[11px] font-bold cursor-pointer truncate">
+          ⚡ Rush
+        </button>
+        <button data-rank-game="rhythm" class="rank-filter-btn craft-tab py-1 px-1 rounded-lg text-[11px] font-bold cursor-pointer truncate">
+          🎵 Rhythm
+        </button>
+        <button data-rank-game="whack" class="rank-filter-btn craft-tab py-1 px-1 rounded-lg text-[11px] font-bold cursor-pointer truncate">
+          🐹 Whack
+        </button>
+        <button data-rank-game="code" class="rank-filter-btn craft-tab py-1 px-1 rounded-lg text-[11px] font-bold cursor-pointer truncate">
+          ⌨️ Code
+        </button>
+      </div>
+
+      <!-- Leaderboard List -->
+      <div id="leaderboardList" class="flex-1 overflow-y-auto space-y-1.5 pr-1 min-h-[180px]">
+        <div class="text-center text-sm opacity-70 py-8">Loading records...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN APPLICATION SCRIPT (MODULE FOR FIREBASE SUPPORT)
+       ========================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, addDoc, onSnapshot, query } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================
+    // 1. KEY DEFINITIONS, SOUNDS & STATE
+    // =========================================================
+    const KEYS = [
+      { id: 0, name: 'Silly Face', short: '><',    codes: ['KeyQ', 'Digit1'], color: '#f69fd0', pitch: 523.25, emoji: '😝' },
+      { id: 1, name: 'Letter A',   short: 'A',     codes: ['KeyW', 'Digit2'], color: '#f3e48c', pitch: 587.33, emoji: '⭐' },
+      { id: 2, name: 'Number 1',   short: '1',     codes: ['KeyA', 'Digit3'], color: '#9ed98c', pitch: 659.25, emoji: '🍀' },
+      { id: 3, name: 'Blue Heart', short: '♥',     codes: ['KeyS', 'Digit4'], color: '#a6d5eb', pitch: 783.99, emoji: '💙' },
+      { id: 4, name: 'CLICKERS',   short: 'SPACE', codes: ['Space'],          color: '#f4ecd8', pitch: 392.00, emoji: '🍫' }
+    ];
+
+    const SOUND_PROFILES = [
+      { id: 'clicky',  label: '🔊 Crisp Clicky' },
+      { id: 'creamy',  label: '🧈 Creamy Thock' },
+      { id: 'bubble',  label: '🫧 Pop Bubble' },
+      { id: 'meow',    label: '🐱 Kawaii Squeak' },
+      { id: 'crunch',  label: '🍫 Choco Crunch' },
+      { id: 'kalimba', label: '🎶 Music Box' }
+    ];
+
+    const STICKER_MILESTONES = [
+      { clicks: 15,  label: '🍬 First Crunch!', tilt: '-3deg', bg: '#ffe6f2' },
+      { clicks: 40,  label: '✏️ Graph Master', tilt: '2deg',  bg: '#fff7cc' },
+      { clicks: 80,  label: '💚 Click Maniac', tilt: '-2deg', bg: '#e3f9dc' },
+      { clicks: 150, label: '💙 Heart Thocker', tilt: '3deg', bg: '#dff2fc' },
+      { clicks: 250, label: '👑 LUNA Legend!', tilt: '-1deg', bg: '#f4ecd8' }
+    ];
+
+    const state = {
+      mode: 'fidget', // 'fidget' | 'copycat' | 'rush' | 'rhythm' | 'whack' | 'code'
+      muted: false,
+      showHints: true,
+      switchType: 'clicky',
+      playerName: localStorage.getItem('luna_chocs_player') || '',
+      selectedRankGame: 'copycat',
+
+      // Personal best scores
+      bests: JSON.parse(localStorage.getItem('luna_chocs_bests') || '{"copycat":0,"rush":0,"rhythm":0,"whack":0,"code":0}'),
+
+      // Fidget Mode
+      totalClicks: 0,
+      clickTimestamps: [],
+      unlockedStickers: new Set(),
+
+      // Game 1: Copy Cat (Memory)
+      ccSequence: [],
+      ccUserIndex: 0,
+      ccRound: 0,
+      ccState: 'idle', // 'idle' | 'showing' | 'input' | 'gameover'
+
+      // Game 2: Choc Rush (30s Reflex Blitz)
+      rushActive: false,
+      rushScore: 0,
+      rushCombo: 1,
+      rushTimeLeft: 30,
+      rushTargetKey: null,
+      rushPromptDeadline: 0,
+      rushPromptDuration: 2100,
+      rushInterval: null,
+
+      // Game 3: Rhythm Beat (Choc Beats)
+      rhythmActive: false,
+      rhythmFinished: false,
+      rhythmScore: 0,
+      rhythmCombo: 0,
+      rhythmNotes: [], // { id, keyIdx, progress (0..1), hit }
+      rhythmLastJudge: '',
+      rhythmTimeLeft: 30,
+      rhythmAnimFrame: null,
+      rhythmSpawnTimer: 0,
+
+      // Game 4: Whack-a-Choc (Pop-Up Panic)
+      whackActive: false,
+      whackFinished: false,
+      whackScore: 0,
+      whackTimeLeft: 30,
+      whackSlots: [null, null, null, null, null], // null or { type: 'choc'|'golden'|'bomb', expiresAt }
+      whackInterval: null,
+
+      // Game 5: Choc Code (Speed Combo Tickets)
+      codeActive: false,
+      codeFinished: false,
+      codeScore: 0,
+      codeTimeLeft: 30,
+      codeTicket: [],
+      codeIndex: 0,
+      codeTicketsCleared: 0,
+      codeInterval: null
+    };
+
+    // DOM References
+    const keyButtons = KEYS.map(k => document.getElementById(`key-${k.id}`));
+    const hudPanel = document.getElementById('hudPanel');
+    const toyWrapper = document.getElementById('toyWrapper');
+    const stickerTray = document.getElementById('stickerTray');
+    const muteBtn = document.getElementById('muteBtn');
+    const toggleHintsBtn = document.getElementById('toggleHintsBtn');
+    const themeSelect = document.getElementById('themeSelect');
+    const modeTabs = document.querySelectorAll('.craft-tab[data-mode]');
+
+    // Rankings Modal DOM
+    const rankingsModal = document.getElementById('rankingsModal');
+    const openRankingsBtn = document.getElementById('openRankingsBtn');
+    const closeRankingsBtn = document.getElementById('closeRankingsBtn');
+    const playerNameInput = document.getElementById('playerNameInput');
+    const saveNameBtn = document.getElementById('saveNameBtn');
+    const rankStatusMsg = document.getElementById('rankStatusMsg');
+    const leaderboardList = document.getElementById('leaderboardList');
+    const rankFilterBtns = document.querySelectorAll('.rank-filter-btn');
+
+    playerNameInput.value = state.playerName;
+
+    // =========================================================
+    // 2. FIREBASE ONLINE RANKINGS + LOCAL FALLBACK
+    // =========================================================
+    let db = null;
+    let currentUser = null;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'luna-chocs-clickers';
+    let onlineRecords = [];
+
+    async function initFirebase() {
+      try {
+        if (typeof __firebase_config === 'undefined') return;
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+
+        const scoresRef = collection(db, 'artifacts', appId, 'public', 'data', 'rankings');
+        onSnapshot(query(scoresRef), (snapshot) => {
+          onlineRecords = [];
+          snapshot.forEach(doc => {
+            onlineRecords.push({ id: doc.id, ...doc.data() });
+          });
+          if (!rankingsModal.classList.contains('hidden')) {
+            renderLeaderboard();
+          }
+        }, (err) => {
+          console.warn('Firestore snapshot warning:', err);
+        });
+      } catch (err) {
+        console.warn('Running in offline ranking mode:', err);
+      }
+    }
+
+    initFirebase();
+
+    async function submitScore(gameMode, score) {
+      if (!score || score <= 0) return;
+
+      // Update local personal best
+      if (score > (state.bests[gameMode] || 0)) {
+        state.bests[gameMode] = score;
+        localStorage.setItem('luna_chocs_bests', JSON.stringify(state.bests));
+      }
+
+      const name = (state.playerName || '').trim() || 'Guest Clicker';
+      const entry = {
+        name,
+        game: gameMode,
+        score: Math.round(score),
+        createdAt: Date.now()
+      };
+
+      // Save to local fallback list
+      const localList = JSON.parse(localStorage.getItem('luna_chocs_local_rankings') || '[]');
+      localList.push(entry);
+      localList.sort((a, b) => b.score - a.score);
+      localStorage.setItem('luna_chocs_local_rankings', JSON.stringify(localList.slice(0, 60)));
+
+      // Save to Firestore if authenticated
+      if (db && currentUser) {
+        try {
+          const scoresRef = collection(db, 'artifacts', appId, 'public', 'data', 'rankings');
+          await addDoc(scoresRef, {
+            ...entry,
+            uid: currentUser.uid
+          });
+        } catch (e) {
+          console.warn('Could not sync score online:', e);
+        }
+      }
+    }
+
+    function openRankings(defaultGame = null) {
+      if (defaultGame) {
+        state.selectedRankGame = defaultGame;
+      } else if (state.mode !== 'fidget') {
+        state.selectedRankGame = state.mode;
+      }
+      rankFilterBtns.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.rankGame === state.selectedRankGame);
+      });
+      rankingsModal.classList.remove('hidden');
+      rankingsModal.classList.add('flex');
+      renderLeaderboard();
+    }
+
+    function closeRankings() {
+      rankingsModal.classList.add('hidden');
+      rankingsModal.classList.remove('flex');
+    }
+
+    function renderLeaderboard() {
+      const game = state.selectedRankGame;
+      const localList = JSON.parse(localStorage.getItem('luna_chocs_local_rankings') || '[]');
+      const combined = [...onlineRecords, ...localList].filter(r => r.game === game);
+
+      // Deduplicate similar entries and keep best per (name + score + timestamp bucket)
+      const seen = new Set();
+      const unique = [];
+      combined.sort((a, b) => b.score - a.score).forEach(item => {
+        const key = `${item.name}|${item.score}|${Math.floor((item.createdAt || 0) / 5000)}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          unique.push(item);
+        }
+      });
+
+      const top10 = unique.slice(0, 10);
+      const unit = game === 'copycat' ? 'Rounds' : 'pts';
+
+      if (top10.length === 0) {
+        leaderboardList.innerHTML = `
+          <div class="text-center py-8 px-4 bg-[#f5ebd6] rounded-xl border-2 border-dashed border-[#2b211b]/30">
+            <div class="text-2xl mb-1">🌟</div>
+            <div class="font-bold text-sm">No records yet for this game!</div>
+            <div class="text-xs opacity-75 mt-0.5">Play a round to claim the #1 crown!</div>
+          </div>
+        `;
+        return;
+      }
+
+      leaderboardList.innerHTML = top10.map((row, idx) => {
+        const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
+        const isMe = state.playerName && row.name.toLowerCase() === state.playerName.trim().toLowerCase();
+        const dateStr = row.createdAt ? new Date(row.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '';
+        return `
+          <div class="flex items-center justify-between px-3 py-2 rounded-xl border-2 border-[#2b211b] ${isMe ? 'bg-[#ffd966]/70' : 'bg-white'}">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="font-bold text-sm w-7 text-center shrink-0" style="font-family:'Fredoka',sans-serif;">${medal}</span>
+              <div class="truncate">
+                <div class="font-bold text-sm truncate">${escapeHtml(row.name)} ${isMe ? '<span class="text-[10px] bg-[#2b211b] text-white px-1.5 py-0.2 rounded-full">YOU</span>' : ''}</div>
+                <div class="text-[10px] opacity-65">${dateStr}</div>
+              </div>
+            </div>
+            <div class="font-bold text-sm sm:text-base text-[#b84a88] shrink-0" style="font-family:'Fredoka',sans-serif;">
+              ${row.score} <span class="text-xs text-[#2b211b]/70">${unit}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    openRankingsBtn.addEventListener('click', () => openRankings());
+    closeRankingsBtn.addEventListener('click', closeRankings);
+    rankingsModal.addEventListener('click', (e) => {
+      if (e.target === rankingsModal) closeRankings();
+    });
+
+    saveNameBtn.addEventListener('click', () => {
+      const cleaned = playerNameInput.value.trim().slice(0, 18);
+      state.playerName = cleaned;
+      localStorage.setItem('luna_chocs_player', cleaned);
+      rankStatusMsg.textContent = cleaned ? `Saved as "${cleaned}"! Ready to climb the ranks!` : 'Cleared player name.';
+      renderLeaderboard();
+    });
+
+    rankFilterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.selectedRankGame = btn.dataset.rankGame;
+        rankFilterBtns.forEach(b => b.classList.toggle('active', b === btn));
+        renderLeaderboard();
+      });
+    });
+
+    // =========================================================
+    // 3. WEB AUDIO API — 6 CUTE CLICKER SOUND PROFILES
+    // =========================================================
+    let audioCtx = null;
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playSwitchSound(keyIndex, isRelease = false) {
+      if (state.muted) return;
+      try {
+        ensureAudio();
+        const now = audioCtx.currentTime;
+        const keyInfo = KEYS[keyIndex];
+        const isSpacebar = keyIndex === 4;
+        const type = state.switchType;
+
+        // 1. Tactile Switch Noise Burst
+        const dur = type === 'crunch' ? 0.055 : (isRelease ? 0.016 : 0.026);
+        const bufferSize = Math.floor(audioCtx.sampleRate * dur);
+        const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          const env = type === 'crunch'
+            ? Math.sin((i / bufferSize) * Math.PI * 6) * Math.exp(-i / (bufferSize * 0.45))
+            : Math.exp(-i / (bufferSize * 0.28));
+          output[i] = (Math.random() * 2 - 1) * env;
+        }
+
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = noiseBuffer;
+
+        const filter = audioCtx.createBiquadFilter();
+        if (type === 'creamy') {
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(isSpacebar ? 580 : 980, now);
+        } else if (type === 'crunch') {
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(1950 + keyIndex * 180, now);
+          filter.Q.setValueAtTime(1.6, now);
+        } else if (type === 'bubble') {
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(880, now);
+          filter.Q.setValueAtTime(5.0, now);
+        } else {
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(isSpacebar ? 1350 : 2400 + keyIndex * 220, now);
+          filter.Q.setValueAtTime(2.4, now);
+        }
+
+        const noiseGain = audioCtx.createGain();
+        const baseNoiseVol = type === 'kalimba' ? 0.12 : (isRelease ? 0.14 : (isSpacebar ? 0.38 : 0.3));
+        noiseGain.gain.setValueAtTime(baseNoiseVol, now);
+        noiseGain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+        noise.connect(filter);
+        filter.connect(noiseGain);
+        noiseGain.connect(audioCtx.destination);
+        noise.start(now);
+
+        // 2. Cute Tonal Voice on Key Down
+        if (!isRelease) {
+          const osc = audioCtx.createOscillator();
+          const oscGain = audioCtx.createGain();
+
+          if (type === 'bubble') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(keyInfo.pitch * 0.65, now);
+            osc.frequency.exponentialRampToValueAtTime(keyInfo.pitch * 1.5, now + 0.075);
+            oscGain.gain.setValueAtTime(0.24, now);
+            oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
+            osc.connect(oscGain);
+            oscGain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.09);
+          } else if (type === 'meow') {
+            // Kawaii Squeak / Meow chirp!
+            osc.type = 'triangle';
+            const f0 = isSpacebar ? 420 : keyInfo.pitch * 1.15;
+            osc.frequency.setValueAtTime(f0, now);
+            osc.frequency.exponentialRampToValueAtTime(f0 * 1.48, now + 0.045);
+            osc.frequency.exponentialRampToValueAtTime(f0 * 0.92, now + 0.12);
+            oscGain.gain.setValueAtTime(0.22, now);
+            oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+            osc.connect(oscGain);
+            oscGain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.14);
+          } else if (type === 'crunch') {
+            // Wafer bite + sweet bell sparkle
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(keyInfo.pitch * 1.5, now);
+            oscGain.gain.setValueAtTime(0.16, now);
+            oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+            osc.connect(oscGain);
+            oscGain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.1);
+          } else if (type === 'kalimba') {
+            // Pentatonic Music Box / Kalimba resonance
+            const notes = [523.25, 587.33, 659.25, 783.99, 1046.50]; // C5 D5 E5 G5 C6
+            const noteFreq = notes[keyIndex];
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(noteFreq, now);
+            oscGain.gain.setValueAtTime(0.26, now);
+            oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+
+            // Harmonic overtone
+            const overtone = audioCtx.createOscillator();
+            const overGain = audioCtx.createGain();
+            overtone.type = 'triangle';
+            overtone.frequency.setValueAtTime(noteFreq * 2, now);
+            overGain.gain.setValueAtTime(0.07, now);
+            overGain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+
+            osc.connect(oscGain);
+            oscGain.connect(audioCtx.destination);
+            overtone.connect(overGain);
+            overGain.connect(audioCtx.destination);
+            osc.start(now);
+            overtone.start(now);
+            osc.stop(now + 0.35);
+            overtone.stop(now + 0.13);
+          } else if (type === 'creamy') {
+            osc.type = 'triangle';
+            const baseFreq = isSpacebar ? 130 : keyInfo.pitch * 0.46;
+            osc.frequency.setValueAtTime(baseFreq * 1.25, now);
+            osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.7, now + 0.065);
+            oscGain.gain.setValueAtTime(isSpacebar ? 0.34 : 0.2, now);
+            oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
+            osc.connect(oscGain);
+            oscGain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.08);
+          } else {
+            // Crisp Clicky
+            osc.type = isSpacebar ? 'triangle' : 'sine';
+            const freq = isSpacebar ? 165 : keyInfo.pitch;
+            osc.frequency.setValueAtTime(freq, now);
+            osc.frequency.exponentialRampToValueAtTime(freq * (isSpacebar ? 0.6 : 0.96), now + 0.09);
+            oscGain.gain.setValueAtTime(isSpacebar ? 0.28 : 0.15, now);
+            oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+            osc.connect(oscGain);
+            oscGain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.11);
+          }
+        }
+      } catch (e) {}
+    }
+
+    function playFxTone(type) {
+      if (state.muted) return;
+      try {
+        ensureAudio();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'success') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.07);
+          osc.frequency.setValueAtTime(783.99, now + 0.14);
+          gain.gain.setValueAtTime(0.2, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.29);
+        } else if (type === 'fail') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(210, now);
+          osc.frequency.linearRampToValueAtTime(125, now + 0.24);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+          osc.start(now);
+          osc.stop(now + 0.27);
+        }
+      } catch (e) {}
+    }
+
+    // =========================================================
+    // 4. FLOATING PAPER DOODLE PARTICLES & JUICE
+    // =========================================================
+    const DOODLE_WORDS = ['CLICK!', 'CHOC!', '♥', '★', '+1', 'POP!', '♪', 'LUNA!'];
+
+    function spawnDoodle(keyIndex, customText = null) {
+      const btn = keyButtons[keyIndex];
+      if (!btn) return;
+      const rect = btn.getBoundingClientRect();
+      const originX = rect.left + rect.width * (0.3 + Math.random() * 0.4);
+      const originY = rect.top + rect.height * 0.35;
+
+      const el = document.createElement('div');
+      el.className = 'doodle-particle';
+      const keyInfo = KEYS[keyIndex];
+
+      const text = customText || (Math.random() < 0.45 ? keyInfo.emoji : DOODLE_WORDS[Math.floor(Math.random() * DOODLE_WORDS.length)]);
+      el.textContent = text;
+      el.style.left = `${originX}px`;
+      el.style.top = `${originY}px`;
+      el.style.color = keyInfo.color;
+      el.style.fontSize = text.length > 2 ? '1.05rem' : '1.35rem';
+
+      const dx = (Math.random() - 0.5) * 95;
+      const dy = -55 - Math.random() * 55;
+      const rotStart = `${(Math.random() - 0.5) * 24}deg`;
+      const rotEnd = `${(Math.random() - 0.5) * 40}deg`;
+
+      el.style.setProperty('--dx', `${dx}px`);
+      el.style.setProperty('--dy', `${dy}px`);
+      el.style.setProperty('--rot-start', rotStart);
+      el.style.setProperty('--rot-end', rotEnd);
+
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 860);
+    }
+
+    function triggerToyShake() {
+      toyWrapper.classList.remove('shake');
+      void toyWrapper.offsetWidth;
+      toyWrapper.classList.add('shake');
+    }
+
+    // =========================================================
+    // 5. CORE BUTTON PRESS HANDLER
+    // =========================================================
+    function pressKey(keyIndex, fromUser = true) {
+      const btn = keyButtons[keyIndex];
+      if (!btn) return;
+
+      btn.classList.add('pressed');
+      playSwitchSound(keyIndex, false);
+      if (fromUser && state.mode !== 'whack' && state.mode !== 'rhythm') {
+        spawnDoodle(keyIndex);
+      }
+
+      if (fromUser) {
+        handleModeInput(keyIndex);
+      }
+    }
+
+    function releaseKey(keyIndex) {
+      const btn = keyButtons[keyIndex];
+      if (!btn) return;
+      if (btn.classList.contains('pressed')) {
+        btn.classList.remove('pressed');
+        playSwitchSound(keyIndex, true);
+      }
+    }
+
+    function clearAllKeyOverlays() {
+      keyButtons.forEach(b => {
+        b.classList.remove('target-glow');
+        const oldBadge = b.querySelector('.whack-badge');
+        if (oldBadge) oldBadge.remove();
+      });
+    }
+
+    // =========================================================
+    // 6. GAME MODES SWITCHING & CLEANUP
+    // =========================================================
+    function stopAllGames() {
+      if (state.rushInterval) { clearInterval(state.rushInterval); state.rushInterval = null; }
+      if (state.whackInterval) { clearInterval(state.whackInterval); state.whackInterval = null; }
+      if (state.codeInterval) { clearInterval(state.codeInterval); state.codeInterval = null; }
+      if (state.rhythmAnimFrame) { cancelAnimationFrame(state.rhythmAnimFrame); state.rhythmAnimFrame = null; }
+
+      state.rushActive = false;
+      state.ccState = 'idle';
+      state.rhythmActive = false;
+      state.rhythmFinished = false;
+      state.whackActive = false;
+      state.whackFinished = false;
+      state.codeActive = false;
+      state.codeFinished = false;
+      clearAllKeyOverlays();
+    }
+
+    function setMode(newMode) {
+      stopAllGames();
+      state.mode = newMode;
+      modeTabs.forEach(tab => {
+        tab.classList.toggle('active', tab.dataset.mode === newMode);
+      });
+      renderHUD();
+    }
+
+    function handleModeInput(keyIndex) {
+      switch (state.mode) {
+        case 'fidget':  handleFidgetInput(keyIndex); break;
+        case 'copycat': handleCopyCatInput(keyIndex); break;
+        case 'rush':    handleRushInput(keyIndex); break;
+        case 'rhythm':  handleRhythmInput(keyIndex); break;
+        case 'whack':   handleWhackInput(keyIndex); break;
+        case 'code':    handleCodeInput(keyIndex); break;
+      }
+    }
+
+    // --- MODE 0: FIDGET & ASMR ---
+    function handleFidgetInput() {
+      state.totalClicks++;
+      state.clickTimestamps.push(performance.now());
+      checkStickerUnlocks();
+      if (state.totalClicks % 25 === 0) triggerToyShake();
+      renderHUD();
+    }
+
+    function getCurrentCPS() {
+      const now = performance.now();
+      state.clickTimestamps = state.clickTimestamps.filter(t => now - t <= 1000);
+      return state.clickTimestamps.length;
+    }
+
+    function checkStickerUnlocks() {
+      STICKER_MILESTONES.forEach(m => {
+        if (state.totalClicks >= m.clicks && !state.unlockedStickers.has(m.clicks)) {
+          state.unlockedStickers.add(m.clicks);
+          const badge = document.createElement('div');
+          badge.className = 'desk-sticker';
+          badge.style.backgroundColor = m.bg;
+          badge.style.setProperty('--tilt', m.tilt);
+          badge.textContent = m.label;
+          stickerTray.appendChild(badge);
+          playFxTone('success');
+        }
+      });
+    }
+
+    // --- MODE 1: COPY CAT (SIMON SAYS MEMORY) ---
+    function startCopyCat() {
+      state.ccSequence = [];
+      state.ccRound = 0;
+      state.ccUserIndex = 0;
+      nextCopyCatRound();
+    }
+
+    function nextCopyCatRound() {
+      state.ccRound++;
+      state.ccUserIndex = 0;
+      state.ccSequence.push(Math.floor(Math.random() * KEYS.length));
+      state.ccState = 'showing';
+      renderHUD();
+
+      const stepDelay = Math.max(330, 600 - state.ccRound * 25);
+      state.ccSequence.forEach((keyIdx, i) => {
+        setTimeout(() => {
+          if (state.mode !== 'copycat') return;
+          keyButtons[keyIdx].classList.add('target-glow');
+          pressKey(keyIdx, false);
+          spawnDoodle(keyIdx);
+          setTimeout(() => {
+            releaseKey(keyIdx);
+            keyButtons[keyIdx].classList.remove('target-glow');
+          }, stepDelay * 0.58);
+
+          if (i === state.ccSequence.length - 1) {
+            setTimeout(() => {
+              if (state.mode === 'copycat') {
+                state.ccState = 'input';
+                renderHUD();
+              }
+            }, stepDelay * 0.75);
+          }
+        }, 420 + i * stepDelay);
+      });
+    }
+
+    function handleCopyCatInput(keyIndex) {
+      if (state.ccState !== 'input') return;
+      const expected = state.ccSequence[state.ccUserIndex];
+      if (keyIndex === expected) {
+        state.ccUserIndex++;
+        if (state.ccUserIndex >= state.ccSequence.length) {
+          state.ccState = 'showing';
+          playFxTone('success');
+          triggerToyShake();
+          submitScore('copycat', state.ccRound);
+          renderHUD();
+          setTimeout(() => {
+            if (state.mode === 'copycat') nextCopyCatRound();
+          }, 620);
+        } else {
+          renderHUD();
+        }
+      } else {
+        state.ccState = 'gameover';
+        playFxTone('fail');
+        triggerToyShake();
+        submitScore('copycat', state.ccRound - 1);
+        renderHUD();
+      }
+    }
+
+    // --- MODE 2: CHOC RUSH! (30s REFLEX BLITZ) ---
+    function startChocRush() {
+      stopAllGames();
+      state.rushActive = true;
+      state.rushScore = 0;
+      state.rushCombo = 1;
+      state.rushTimeLeft = 30.0;
+      pickNextRushTarget();
+      renderHUD();
+
+      const tickMs = 50;
+      state.rushInterval = setInterval(() => {
+        if (!state.rushActive || state.mode !== 'rush') return;
+        state.rushTimeLeft = Math.max(0, state.rushTimeLeft - tickMs / 1000);
+        if (performance.now() > state.rushPromptDeadline) {
+          state.rushCombo = 1;
+          pickNextRushTarget();
+        }
+        if (state.rushTimeLeft <= 0) {
+          state.rushActive = false;
+          clearInterval(state.rushInterval);
+          clearAllKeyOverlays();
+          playFxTone('success');
+          triggerToyShake();
+          submitScore('rush', state.rushScore);
+        }
+        renderHUD();
+      }, tickMs);
+    }
+
+    function pickNextRushTarget() {
+      clearAllKeyOverlays();
+      let next = Math.floor(Math.random() * KEYS.length);
+      if (next === state.rushTargetKey) next = (next + 1) % KEYS.length;
+      state.rushTargetKey = next;
+      keyButtons[next].classList.add('target-glow');
+      state.rushPromptDuration = Math.max(1050, 2100 - state.rushCombo * 55);
+      state.rushPromptDeadline = performance.now() + state.rushPromptDuration;
+    }
+
+    function handleRushInput(keyIndex) {
+      if (!state.rushActive) return;
+      if (keyIndex === state.rushTargetKey) {
+        const pts = 10 * state.rushCombo;
+        state.rushScore += pts;
+        state.rushCombo = Math.min(8, state.rushCombo + 1);
+        spawnDoodle(keyIndex, `+${pts}`);
+        if (state.rushCombo >= 4) triggerToyShake();
+        pickNextRushTarget();
+      } else {
+        state.rushCombo = 1;
+        playFxTone('fail');
+        spawnDoodle(keyIndex, 'OOPS!');
+      }
+      renderHUD();
+    }
+
+    // --- MODE 3: RHYTHM BEAT (CHOC BEATS) ---
+    function startRhythmGame() {
+      stopAllGames();
+      state.rhythmActive = true;
+      state.rhythmFinished = false;
+      state.rhythmScore = 0;
+      state.rhythmCombo = 0;
+      state.rhythmNotes = [];
+      state.rhythmLastJudge = 'TAP ON BEAT!';
+      state.rhythmTimeLeft = 30.0;
+      state.rhythmSpawnTimer = 0;
+
+      let lastTime = performance.now();
+      let noteIdCounter = 1;
+
+      function loop(now) {
+        if (!state.rhythmActive || state.mode !== 'rhythm') return;
+        const dt = (now - lastTime) / 1000;
+        lastTime = now;
+
+        state.rhythmTimeLeft = Math.max(0, state.rhythmTimeLeft - dt);
+        state.rhythmSpawnTimer += dt;
+
+        // Spawn a falling note every ~0.55s
+        const spawnInterval = Math.max(0.42, 0.62 - (30 - state.rhythmTimeLeft) * 0.005);
+        if (state.rhythmSpawnTimer >= spawnInterval && state.rhythmTimeLeft > 1.2) {
+          state.rhythmSpawnTimer = 0;
+          const keyIdx = Math.floor(Math.random() * KEYS.length);
+          state.rhythmNotes.push({ id: noteIdCounter++, keyIdx, progress: 0, hit: false });
+        }
+
+        // Advance notes (takes 1.35s to reach hit line at 0.85)
+        const speed = 0.68;
+        state.rhythmNotes.forEach(n => {
+          n.progress += dt * speed;
+          if (!n.hit && n.progress > 0.98) {
+            n.hit = true;
+            state.rhythmCombo = 0;
+            state.rhythmLastJudge = 'MISS!';
+          }
+        });
+        state.rhythmNotes = state.rhythmNotes.filter(n => n.progress <= 1.05 && !n.hit);
+
+        if (state.rhythmTimeLeft <= 0) {
+          state.rhythmActive = false;
+          state.rhythmFinished = true;
+          playFxTone('success');
+          triggerToyShake();
+          submitScore('rhythm', state.rhythmScore);
+          renderHUD();
+          return;
+        }
+
+        renderHUD();
+        state.rhythmAnimFrame = requestAnimationFrame(loop);
+      }
+
+      renderHUD();
+      state.rhythmAnimFrame = requestAnimationFrame(loop);
+    }
+
+    function handleRhythmInput(keyIndex) {
+      if (!state.rhythmActive) return;
+      // Find lowest unhit note in this lane
+      const candidates = state.rhythmNotes
+        .filter(n => !n.hit && n.keyIdx === keyIndex)
+        .sort((a, b) => b.progress - a.progress);
+
+      if (candidates.length === 0) {
+        state.rhythmCombo = 0;
+        state.rhythmLastJudge = 'EMPTY!';
+        return;
+      }
+
+      const targetNote = candidates[0];
+      const dist = Math.abs(targetNote.progress - 0.84);
+
+      if (dist <= 0.11) {
+        targetNote.hit = true;
+        state.rhythmCombo++;
+        const pts = 50 + state.rhythmCombo * 5;
+        state.rhythmScore += pts;
+        state.rhythmLastJudge = `PERFECT! +${pts}`;
+        spawnDoodle(keyIndex, 'PERFECT!');
+        if (state.rhythmCombo % 5 === 0) triggerToyShake();
+      } else if (dist <= 0.21) {
+        targetNote.hit = true;
+        state.rhythmCombo++;
+        const pts = 25 + state.rhythmCombo * 2;
+        state.rhythmScore += pts;
+        state.rhythmLastJudge = `GREAT! +${pts}`;
+        spawnDoodle(keyIndex, 'GREAT!');
+      } else {
+        targetNote.hit = true;
+        state.rhythmCombo = 0;
+        state.rhythmLastJudge = 'TOO EARLY!';
+        playFxTone('fail');
+      }
+    }
+
+    // --- MODE 4: WHACK-A-CHOC (POP-UP PANIC) ---
+    function startWhackGame() {
+      stopAllGames();
+      state.whackActive = true;
+      state.whackFinished = false;
+      state.whackScore = 0;
+      state.whackTimeLeft = 30.0;
+      state.whackSlots = [null, null, null, null, null];
+      renderHUD();
+
+      const tickMs = 80;
+      state.whackInterval = setInterval(() => {
+        if (!state.whackActive || state.mode !== 'whack') return;
+        const now = performance.now();
+        state.whackTimeLeft = Math.max(0, state.whackTimeLeft - tickMs / 1000);
+
+        // Expire old critters
+        for (let i = 0; i < 5; i++) {
+          if (state.whackSlots[i] && now > state.whackSlots[i].expiresAt) {
+            state.whackSlots[i] = null;
+          }
+        }
+
+        // Randomly pop up a new critter or bomb
+        const activeCount = state.whackSlots.filter(Boolean).length;
+        if (activeCount < 2 && Math.random() < 0.34) {
+          const emptyIndices = [0, 1, 2, 3, 4].filter(i => !state.whackSlots[i]);
+          if (emptyIndices.length > 0) {
+            const slot = emptyIndices[Math.floor(Math.random() * emptyIndices.length)];
+            const roll = Math.random();
+            const type = roll < 0.2 ? 'bomb' : (roll < 0.42 ? 'golden' : 'choc');
+            const life = type === 'golden' ? 950 : 1350;
+            state.whackSlots[slot] = { type, expiresAt: now + life };
+          }
+        }
+
+        syncWhackBadges();
+
+        if (state.whackTimeLeft <= 0) {
+          state.whackActive = false;
+          state.whackFinished = true;
+          clearInterval(state.whackInterval);
+          clearAllKeyOverlays();
+          playFxTone('success');
+          triggerToyShake();
+          submitScore('whack', state.whackScore);
+        }
+        renderHUD();
+      }, tickMs);
+    }
+
+    function syncWhackBadges() {
+      keyButtons.forEach((btn, idx) => {
+        const slot = state.whackSlots[idx];
+        const existing = btn.querySelector('.whack-badge');
+        if (!slot) {
+          if (existing) existing.remove();
+          return;
+        }
+        if (existing && existing.dataset.type === slot.type) return;
+        if (existing) existing.remove();
+
+        const badge = document.createElement('div');
+        badge.className = `whack-badge ${slot.type === 'bomb' ? 'bomb' : ''}`;
+        badge.dataset.type = slot.type;
+        if (slot.type === 'choc') {
+          badge.innerHTML = `<span class="text-2xl leading-none">🍫</span><span class="text-[10px] font-bold">+20</span>`;
+        } else if (slot.type === 'golden') {
+          badge.innerHTML = `<span class="text-2xl leading-none">🌙</span><span class="text-[10px] font-bold text-[#b84a88]">+50</span>`;
+        } else {
+          badge.innerHTML = `<span class="text-2xl leading-none">💣</span><span class="text-[10px] font-bold">NO!</span>`;
+        }
+        btn.appendChild(badge);
+      });
+    }
+
+    function handleWhackInput(keyIndex) {
+      if (!state.whackActive) return;
+      const slot = state.whackSlots[keyIndex];
+      if (!slot) {
+        spawnDoodle(keyIndex, 'MISS');
+        return;
+      }
+
+      state.whackSlots[keyIndex] = null;
+      syncWhackBadges();
+
+      if (slot.type === 'choc') {
+        state.whackScore += 20;
+        spawnDoodle(keyIndex, '+20 🍫');
+      } else if (slot.type === 'golden') {
+        state.whackScore += 50;
+        spawnDoodle(keyIndex, '+50 🌙');
+        triggerToyShake();
+      } else {
+        state.whackScore = Math.max(0, state.whackScore - 30);
+        playFxTone('fail');
+        triggerToyShake();
+        spawnDoodle(keyIndex, '-30 💥');
+      }
+      renderHUD();
+    }
+
+    // --- MODE 5: CHOC CODE (SPEED COMBO TICKETS) ---
+    function startCodeGame() {
+      stopAllGames();
+      state.codeActive = true;
+      state.codeFinished = false;
+      state.codeScore = 0;
+      state.codeTicketsCleared = 0;
+      state.codeTimeLeft = 30.0;
+      generateNewCodeTicket();
+      renderHUD();
+
+      const tickMs = 100;
+      state.codeInterval = setInterval(() => {
+        if (!state.codeActive || state.mode !== 'code') return;
+        state.codeTimeLeft = Math.max(0, state.codeTimeLeft - tickMs / 1000);
+        if (state.codeTimeLeft <= 0) {
+          state.codeActive = false;
+          state.codeFinished = true;
+          clearInterval(state.codeInterval);
+          playFxTone('success');
+          triggerToyShake();
+          submitScore('code', state.codeScore);
+        }
+        renderHUD();
+      }, tickMs);
+    }
+
+    function generateNewCodeTicket() {
+      const len = Math.min(6, 4 + Math.floor(state.codeTicketsCleared / 3));
+      state.codeTicket = Array.from({ length: len }, () => Math.floor(Math.random() * KEYS.length));
+      state.codeIndex = 0;
+    }
+
+    function handleCodeInput(keyIndex) {
+      if (!state.codeActive) return;
+      const expected = state.codeTicket[state.codeIndex];
+      if (keyIndex === expected) {
+        state.codeIndex++;
+        state.codeScore += 10;
+        if (state.codeIndex >= state.codeTicket.length) {
+          state.codeTicketsCleared++;
+          state.codeScore += 40;
+          state.codeTimeLeft = Math.min(35, state.codeTimeLeft + 1.5); // +1.5s time bonus!
+          playFxTone('success');
+          triggerToyShake();
+          spawnDoodle(keyIndex, 'TICKET +40!');
+          generateNewCodeTicket();
+        }
+      } else {
+        state.codeIndex = 0; // Reset ticket progress on typo
+        playFxTone('fail');
+        spawnDoodle(keyIndex, 'RESET!');
+      }
+      renderHUD();
+    }
+
+    // =========================================================
+    // 7. DYNAMIC HUD RENDERING FOR ALL 6 MODES
+    // =========================================================
+    function renderHUD() {
+      if (state.mode === 'fidget') {
+        const cps = getCurrentCPS();
+        const optionsHTML = SOUND_PROFILES.map(s =>
+          `<option value="${s.id}" ${state.switchType === s.id ? 'selected' : ''}>${s.label}</option>`
+        ).join('');
+
+        hudPanel.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <div>
+                <div class="text-[10px] uppercase tracking-wider opacity-70 font-bold">Total Clicks</div>
+                <div class="text-xl font-bold leading-none" style="font-family:'Fredoka',sans-serif;">${state.totalClicks}</div>
+              </div>
+              <div class="h-7 w-[2px] bg-[#2b211b]/20"></div>
+              <div>
+                <div class="text-[10px] uppercase tracking-wider opacity-70 font-bold">Speed</div>
+                <div class="text-lg font-bold leading-none text-[#b84a88]" style="font-family:'Fredoka',sans-serif;">${cps} CPS</div>
+              </div>
+            </div>
+            <label class="craft-pill bg-[#ffd966] px-2.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer flex items-center gap-1">
+              <select id="soundSelect" aria-label="Select Clicker Sound" class="bg-transparent font-bold text-[#2b211b] outline-none cursor-pointer">
+                ${optionsHTML}
+              </select>
+            </label>
+          </div>
+        `;
+        document.getElementById('soundSelect').addEventListener('change', (e) => {
+          state.switchType = e.target.value;
+          playSwitchSound(4, false);
+          setTimeout(() => playSwitchSound(4, true), 90);
+        });
+      } else if (state.mode === 'copycat') {
+        let statusHTML = '';
+        if (state.ccState === 'idle') {
+          statusHTML = `<button id="startCcBtn" class="craft-pill bg-[#9ed98c] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer">▶ Start Pattern</button>`;
+        } else if (state.ccState === 'showing') {
+          statusHTML = `<span class="px-3 py-1 rounded-xl bg-[#f3e48c] border-2 border-[#2b211b] text-xs font-bold">👀 Watch closely...</span>`;
+        } else if (state.ccState === 'input') {
+          statusHTML = `<span class="px-3 py-1 rounded-xl bg-[#a6d5eb] border-2 border-[#2b211b] text-xs font-bold">🫵 Your turn! (${state.ccUserIndex}/${state.ccSequence.length})</span>`;
+        } else if (state.ccState === 'gameover') {
+          statusHTML = `
+            <div class="flex items-center gap-1.5">
+              <button id="rankCcBtn" class="craft-pill bg-[#ffd966] px-2.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer">🏆 Rank</button>
+              <button id="startCcBtn" class="craft-pill bg-[#f69fd0] px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">↻ Retry</button>
+            </div>
+          `;
+        }
+
+        hudPanel.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <div>
+                <div class="text-[10px] uppercase tracking-wider opacity-70 font-bold">Round</div>
+                <div class="text-xl font-bold leading-none" style="font-family:'Fredoka',sans-serif;">${state.ccRound}</div>
+              </div>
+              <div class="h-7 w-[2px] bg-[#2b211b]/20"></div>
+              <div>
+                <div class="text-[10px] uppercase tracking-wider opacity-70 font-bold">Best</div>
+                <div class="text-xl font-bold leading-none text-[#539641]" style="font-family:'Fredoka',sans-serif;">${state.bests.copycat || 0}</div>
+              </div>
+            </div>
+            <div>${statusHTML}</div>
+          </div>
+        `;
+        const startBtn = document.getElementById('startCcBtn');
+        if (startBtn) startBtn.addEventListener('click', startCopyCat);
+        const rankBtn = document.getElementById('rankCcBtn');
+        if (rankBtn) rankBtn.addEventListener('click', () => openRankings('copycat'));
+      } else if (state.mode === 'rush') {
+        if (!state.rushActive) {
+          const isFinished = state.rushTimeLeft === 0;
+          hudPanel.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="text-[11px] font-bold uppercase opacity-70">${isFinished ? `Final Score: ${state.rushScore}` : '30-Sec Reflex Blitz'}</div>
+                <div class="text-base font-bold" style="font-family:'Fredoka',sans-serif;">Best: ${state.bests.rush || 0} pts</div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                ${isFinished ? `<button id="rankRushBtn" class="craft-pill bg-[#a6d5eb] px-2.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer">🏆 Rank</button>` : ''}
+                <button id="startRushBtn" class="craft-pill bg-[#ffd966] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer">
+                  ${isFinished ? '↻ Again' : '⚡ Start Rush!'}
+                </button>
+              </div>
+            </div>
+          `;
+          document.getElementById('startRushBtn').addEventListener('click', startChocRush);
+          const rb = document.getElementById('rankRushBtn');
+          if (rb) rb.addEventListener('click', () => openRankings('rush'));
+        } else {
+          const target = KEYS[state.rushTargetKey];
+          const remainingRatio = Math.max(0, Math.min(100, ((state.rushPromptDeadline - performance.now()) / state.rushPromptDuration) * 100));
+          hudPanel.innerHTML = `
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between text-xs font-bold">
+                <span>⏱️ ${state.rushTimeLeft.toFixed(1)}s</span>
+                <span class="px-2.5 py-0.5 rounded-lg border-2 border-[#2b211b]" style="background:${target.color};">
+                  HIT: ${target.emoji} ${target.name.toUpperCase()}
+                </span>
+                <span>🏆 ${state.rushScore} <span class="text-[#b84a88]">(${state.rushCombo}x)</span></span>
+              </div>
+              <div class="w-full h-2 bg-[#2b211b]/15 rounded-full overflow-hidden border border-[#2b211b]">
+                <div class="h-full transition-all duration-75" style="width:${remainingRatio}%; background:${target.color};"></div>
+              </div>
+            </div>
+          `;
+        }
+      } else if (state.mode === 'rhythm') {
+        if (!state.rhythmActive) {
+          hudPanel.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="text-[11px] font-bold uppercase opacity-70">${state.rhythmFinished ? `Song Clear! Score: ${state.rhythmScore}` : 'Choc Beats (5-Lane Rhythm)'}</div>
+                <div class="text-base font-bold" style="font-family:'Fredoka',sans-serif;">Best: ${state.bests.rhythm || 0} pts</div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                ${state.rhythmFinished ? `<button id="rankRhythmBtn" class="craft-pill bg-[#a6d5eb] px-2.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer">🏆 Rank</button>` : ''}
+                <button id="startRhythmBtn" class="craft-pill bg-[#f69fd0] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer">
+                  ${state.rhythmFinished ? '↻ Replay' : '🎵 Play Beat!'}
+                </button>
+              </div>
+            </div>
+          `;
+          document.getElementById('startRhythmBtn').addEventListener('click', startRhythmGame);
+          const rb = document.getElementById('rankRhythmBtn');
+          if (rb) rb.addEventListener('click', () => openRankings('rhythm'));
+        } else {
+          const laneCenters = ['12%', '31%', '50%', '69%', '88%'];
+          const notesHTML = state.rhythmNotes.map(n => {
+            const k = KEYS[n.keyIdx];
+            const topPct = Math.round(n.progress * 100);
+            return `<div class="rhythm-note" style="left:${laneCenters[n.keyIdx]}; top:${topPct}%; background:${k.color};">${k.short}</div>`;
+          }).join('');
+
+          hudPanel.innerHTML = `
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between text-xs font-bold">
+                <span>⏱️ ${state.rhythmTimeLeft.toFixed(1)}s</span>
+                <span class="text-[#b84a88] font-bold">${state.rhythmLastJudge}</span>
+                <span>🏆 ${state.rhythmScore} (${state.rhythmCombo}x)</span>
+              </div>
+              <div class="rhythm-track">
+                <div class="rhythm-hit-zone"></div>
+                ${notesHTML}
+              </div>
+            </div>
+          `;
+        }
+      } else if (state.mode === 'whack') {
+        if (!state.whackActive) {
+          hudPanel.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="text-[11px] font-bold uppercase opacity-70">${state.whackFinished ? `Time's Up! Score: ${state.whackScore}` : 'Whack 🍫 & 🌙 — Avoid 💣!'}</div>
+                <div class="text-base font-bold" style="font-family:'Fredoka',sans-serif;">Best: ${state.bests.whack || 0} pts</div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                ${state.whackFinished ? `<button id="rankWhackBtn" class="craft-pill bg-[#a6d5eb] px-2.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer">🏆 Rank</button>` : ''}
+                <button id="startWhackBtn" class="craft-pill bg-[#9ed98c] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer">
+                  ${state.whackFinished ? '↻ Again' : '🐹 Start Whack!'}
+                </button>
+              </div>
+            </div>
+          `;
+          document.getElementById('startWhackBtn').addEventListener('click', startWhackGame);
+          const rb = document.getElementById('rankWhackBtn');
+          if (rb) rb.addEventListener('click', () => openRankings('whack'));
+        } else {
+          hudPanel.innerHTML = `
+            <div class="flex items-center justify-between text-xs sm:text-sm font-bold">
+              <span>⏱️ ${state.whackTimeLeft.toFixed(1)}s</span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-[#f3e48c] border-2 border-[#2b211b]">Bonk 🍫(+20) & 🌙(+50)!</span>
+              <span>🏆 ${state.whackScore}</span>
+            </div>
+          `;
+        }
+      } else if (state.mode === 'code') {
+        if (!state.codeActive) {
+          hudPanel.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="text-[11px] font-bold uppercase opacity-70">${state.codeFinished ? `Tickets: ${state.codeTicketsCleared} | Score: ${state.codeScore}` : 'Type the Ticket Codes Fast!'}</div>
+                <div class="text-base font-bold" style="font-family:'Fredoka',sans-serif;">Best: ${state.bests.code || 0} pts</div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                ${state.codeFinished ? `<button id="rankCodeBtn" class="craft-pill bg-[#a6d5eb] px-2.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer">🏆 Rank</button>` : ''}
+                <button id="startCodeBtn" class="craft-pill bg-[#a6d5eb] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer">
+                  ${state.codeFinished ? '↻ Again' : '⌨️ Start Code!'}
+                </button>
+              </div>
+            </div>
+          `;
+          document.getElementById('startCodeBtn').addEventListener('click', startCodeGame);
+          const rb = document.getElementById('rankCodeBtn');
+          if (rb) rb.addEventListener('click', () => openRankings('code'));
+        } else {
+          const chipsHTML = state.codeTicket.map((kIdx, i) => {
+            const k = KEYS[kIdx];
+            const done = i < state.codeIndex;
+            const current = i === state.codeIndex;
+            return `
+              <span class="px-2.5 py-1 rounded-lg border-2 border-[#2b211b] font-bold text-xs sm:text-sm transition-all ${done ? 'opacity-35 scale-90' : (current ? 'scale-110 ring-2 ring-[#b84a88]' : '')}"
+                    style="background:${k.color};">
+                ${k.short}
+              </span>
+            `;
+          }).join('');
+
+          hudPanel.innerHTML = `
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between text-xs font-bold">
+                <span>⏱️ ${state.codeTimeLeft.toFixed(1)}s</span>
+                <span>🎟️ Tickets: ${state.codeTicketsCleared}</span>
+                <span>🏆 ${state.codeScore}</span>
+              </div>
+              <div class="flex items-center justify-center gap-1.5 py-0.5">
+                ${chipsHTML}
+              </div>
+            </div>
+          `;
+        }
+      }
+    }
+
+    // Periodically decay CPS display in Fidget mode
+    setInterval(() => {
+      if (state.mode === 'fidget' && state.clickTimestamps.length > 0) {
+        renderHUD();
+      }
+    }, 250);
+
+    // =========================================================
+    // 8. POINTER, KEYBOARD & THEME EVENT LISTENERS
+    // =========================================================
+    keyButtons.forEach((btn, idx) => {
+      btn.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        btn.setPointerCapture(e.pointerId);
+        pressKey(idx, true);
+      });
+
+      const endPress = () => releaseKey(idx);
+      btn.addEventListener('pointerup', endPress);
+      btn.addEventListener('pointercancel', endPress);
+    });
+
+    window.addEventListener('keydown', (e) => {
+      // Allow typing normally inside the player name input
+      if (document.activeElement === playerNameInput) return;
+      if (e.repeat) return;
+
+      const keyObj = KEYS.find(k => k.codes.includes(e.code));
+      if (keyObj) {
+        e.preventDefault();
+        pressKey(keyObj.id, true);
+      }
+    });
+
+    window.addEventListener('keyup', (e) => {
+      if (document.activeElement === playerNameInput) return;
+      const keyObj = KEYS.find(k => k.codes.includes(e.code));
+      if (keyObj) {
+        releaseKey(keyObj.id);
+      }
+    });
+
+    modeTabs.forEach(tab => {
+      tab.addEventListener('click', () => setMode(tab.dataset.mode));
+    });
+
+    themeSelect.addEventListener('change', (e) => {
+      document.body.setAttribute('data-theme', e.target.value);
+      playFxTone('success');
+    });
+
+    muteBtn.addEventListener('click', () => {
+      state.muted = !state.muted;
+      muteBtn.textContent = state.muted ? '🔇 Muted' : '🔊 Sound';
+    });
+
+    toggleHintsBtn.addEventListener('click', () => {
+      state.showHints = !state.showHints;
+      document.body.classList.toggle('hide-hints', !state.showHints);
+      toggleHintsBtn.textContent = state.showHints ? '⌨️ Keys: ON' : '⌨️ Keys: OFF';
+    });
+
+    // Initialize HUD on load
+    renderHUD();
+  </script>
+</body>
+</html>
